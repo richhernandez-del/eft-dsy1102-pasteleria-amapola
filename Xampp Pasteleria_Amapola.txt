@@ -1,0 +1,38 @@
+DROP DATABASE IF EXISTS pasteleria_amapola;
+CREATE DATABASE pasteleria_amapola
+    CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci;
+USE pasteleria_amapola;
+
+CREATE TABLE cliente (
+    id       INT AUTO_INCREMENT PRIMARY KEY,
+    nombre   VARCHAR(80)  NOT NULL,
+    telefono VARCHAR(20)  NOT NULL,
+    correo   VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE encargo (
+    codigo        VARCHAR(12) PRIMARY KEY,
+    tipo          VARCHAR(10) NOT NULL,
+    descripcion   VARCHAR(200) NOT NULL,
+    fecha_entrega DATE NOT NULL,
+    porciones     INT NOT NULL,
+    estado        VARCHAR(20) NOT NULL DEFAULT 'RECIBIDO',
+    cliente_id    INT NOT NULL,
+
+    pisos      INT NULL,
+    cobertura  VARCHAR(20) NULL,
+
+    variedades INT NULL,
+    empaque    VARCHAR(20) NULL,
+
+    CONSTRAINT fk_encargo_cliente
+        FOREIGN KEY (cliente_id) REFERENCES cliente(id),
+    CONSTRAINT ck_tipo   CHECK (tipo IN ('TORTA', 'BANDEJA')),
+    CONSTRAINT ck_estado CHECK (estado IN ('RECIBIDO', 'EN_PREPARACION', 'LISTO', 'ENTREGADO')),
+    CONSTRAINT ck_porciones CHECK (porciones BETWEEN 4 AND 120)
+);
+
+INSERT INTO cliente (nombre, telefono, correo) VALUES
+    ('Marcela Rojas',  '+56 9 1111 1111', 'marcela.rojas@correo.cl'),
+    ('Ignacio Vera',   '+56 9 2222 2222', 'ignacio.vera@correo.cl'),
+    ('Paulina Soto',   '+56 9 3333 3333', 'paulina.soto@correo.cl');
